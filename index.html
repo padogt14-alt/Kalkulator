@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 340px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px #bbb;
+            padding: 32px 24px;
+        }
+        h1 {
+            color: #2d3e50;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .calculator {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .calc-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            border: 1px solid #1976d2;
+            margin-bottom: 8px;
+            box-sizing: border-box;
+        }
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .calc-btn {
+            padding: 16px 0;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 6px;
+            background: #1976d2;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .calc-btn:hover {
+            background: #1565c0;
+        }
+        .calc-result {
+            margin-top: 12px;
+            font-size: 1.3em;
+            color: #1976d2;
+            min-height: 1.5em;
+            text-align: right;
+            background: #e3f2fd;
+            border-radius: 6px;
+            padding: 8px 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Kalkulator</h1>
+        <div class="calculator">
+            <input type="text" id="display" class="calc-input" readonly>
+            <div class="calc-buttons">
+                <button class="calc-btn" onclick="append('7')">7</button>
+                <button class="calc-btn" onclick="append('8')">8</button>
+                <button class="calc-btn" onclick="append('9')">9</button>
+                <button class="calc-btn" onclick="append('/')">÷</button>
+                <button class="calc-btn" onclick="append('4')">4</button>
+                <button class="calc-btn" onclick="append('5')">5</button>
+                <button class="calc-btn" onclick="append('6')">6</button>
+                <button class="calc-btn" onclick="append('*')">×</button>
+                <button class="calc-btn" onclick="append('1')">1</button>
+                <button class="calc-btn" onclick="append('2')">2</button>
+                <button class="calc-btn" onclick="append('3')">3</button>
+                <button class="calc-btn" onclick="append('-')">−</button>
+                <button class="calc-btn" onclick="append('0')">0</button>
+                <button class="calc-btn" onclick="append('.')">.</button>
+                <button class="calc-btn" onclick="clearDisplay()">C</button>
+                <button class="calc-btn" onclick="append('+')">+</button>
+                <button class="calc-btn" style="grid-column: span 4;" onclick="calculate()">=</button>
+            </div>
+            <div class="calc-result" id="result"></div>
+        </div>
+    </div>
+    <script>
+        let display = document.getElementById('display');
+        let result = document.getElementById('result');
+
+        function append(val) {
+            display.value += val;
+            result.textContent = '';
+        }
+
+        function clearDisplay() {
+            display.value = '';
+            result.textContent = '';
+        }
+
+        function calculate() {
+            try {
+                let res = eval(display.value);
+                result.textContent = res;
+            } catch {
+                result.textContent = "Error";
+            }
+        }
+    </script>
+</body>
+</html>
